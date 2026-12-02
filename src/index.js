@@ -136,8 +136,8 @@ async function send(data) {
                 data["timeStamp"] = new Date().toISOString();
 
             let databases = data.database;
-            if (!databases && data.organization_id)
-                databases = [data.organization_id];
+            if (!databases && data.organizationId)
+                databases = [data.organizationId];
             if (!Array.isArray(databases)) databases = [databases];
 
             let arrays = data.array || [];
@@ -624,18 +624,18 @@ async function processObject(data, newData, database, array, type) {
             delete data[type][i].$array;
 
             if (data.method == "object.create") {
-                if (data.organization_id)
-                    data[type][i]["organization_id"] = data.organization_id;
+                if (data.organizationId)
+                    data[type][i]["organizationId"] = data.organizationId;
 
                 if (!data[type][i]._id)
                     data[type][i]["_id"] = ObjectId().toString();
                 data[type][i] = dotNotationToObject(data[type][i]);
                 delete data[type][i].modified;
 
-                // TODO: user_id || clientId shohould be retrieved from CoCreate
+                // TODO: userId || clientId shohould be retrieved from CoCreate
                 const audit = {
                     on: data.timeStamp,
-                    by: data.user_id || data.clientId
+                    by: data.userId || data.clientId
                 };
                 if (!data.synced) {
                     data[type][i]["created"] = { ...audit };
@@ -647,15 +647,15 @@ async function processObject(data, newData, database, array, type) {
                 if (data[type][i].filter) isFilter = true;
 
                 if (data.method == "object.update") {
-                    if (data.organization_id)
-                        data[type][i]["organization_id"] = data.organization_id;
+                    if (data.organizationId)
+                        data[type][i]["organizationId"] = data.organizationId;
 
                     if (data[type][i].$upsert) upsert = data[type][i].$upsert;
-                    // TODO: user_id || clientId shohould be retrieved from CoCreate
+                    // TODO: userId || clientId shohould be retrieved from CoCreate
                     if (!data.synced)
                         data[type][i].updated = {
                             on: data.timeStamp,
-                            by: data.user_id || data.clientId
+                            by: data.userId || data.clientId
                         };
                     // Remove legacy object audit metadata from existing records.
                     data[type][i].modified = undefined;

@@ -9,7 +9,7 @@ async function testDocuments() {
             database: ['testDatabase', 'testDatabase1', 'testDatabase2'],
             array: ['testArray', 'testArray1', 'testArray2'],
             object: {
-                organization_id: '5ff747727005da1c272740ab',
+                organizationId: '5ff747727005da1c272740ab',
                 'books.action.title': 'matr',
                 sports: { basketball: { teams: ['bulls'] } }
             }
@@ -52,7 +52,7 @@ async function testDocuments() {
             // }
             filter: {
                 query: [
-                    { key: 'organization_id', value: "5ff747727005da1c272740ab" }
+                    { key: 'organizationId', value: "5ff747727005da1c272740ab" }
                 ]
             }
 
