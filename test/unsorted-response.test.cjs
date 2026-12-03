@@ -23,7 +23,7 @@ async function load(indexedDB) {
 test('unsorted table read returns its response instead of throwing', async () => {
     const { createData } = await load();
     const object = [{ _id: 'app', fields: [{ label: 'Name' }] }];
-    const data = { method: 'object.read', object: [], filter: { index: 0, overwrite: true } };
+    const data = { execute: 'object.read', object: [], filter: { index: 0, overwrite: true } };
     assert.equal(createData(data, object, 'object'), data);
     assert.deepEqual(data.object, object);
     assert.equal(data.filter.index, 1);
@@ -32,7 +32,7 @@ test('unsorted table read returns its response instead of throwing', async () =>
 test('queue deletion returns queued requests without requiring a sort', async () => {
     const { createData } = await load();
     const queued = { _id: 'queue-entry', data: { uuid: 'request' }, status: 'queued' };
-    const data = { method: 'object.delete', object: [], filter: { query: { status: 'queued' } } };
+    const data = { execute: 'object.delete', object: [], filter: { query: { status: 'queued' } } };
     assert.equal(createData(data, [queued], 'object').object[0], queued);
 });
 
@@ -61,7 +61,7 @@ test('filtered array reads return one scalar name per matching object store', as
     };
     const { processArray } = await load(indexedDB);
     const data = {
-        method: 'array.read',
+        execute: 'array.read',
         array: [],
         filter: { query: { name: 'posts' } }
     };
@@ -82,7 +82,7 @@ test('database reads return database objects with scalar names and storage metad
         ]
     };
     const { createData, processDatabase } = await load(indexedDB);
-    const data = { method: 'database.read' };
+    const data = { execute: 'database.read' };
     const result = [];
 
     await processDatabase(data, result, 'database');

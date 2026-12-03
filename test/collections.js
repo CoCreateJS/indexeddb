@@ -5,7 +5,7 @@ async function testArrays() {
     } else {
 
         let createObject = await Coindex.createeddb.process({
-            method: 'array.create',
+            execute: 'array.create',
             database: ['testDatabase', 'testDatabase1', 'testDatabase2'],
             array: ['testArray', 'testArray1', 'testArray2']
 
@@ -13,13 +13,13 @@ async function testArrays() {
         console.log('createObject', createObject)
 
         let readObject = await Coindex.createeddb.process({
-            method: 'array.read',
+            execute: 'array.read',
             database: ['testDatabase', 'testDatabase1', 'testDatabase2'],
         })
         console.log('readObject', readObject)
 
         let updateObject = await Coindex.createeddb.process({
-            method: 'array.update',
+            execute: 'array.update',
             database: ['testDatabase', 'testDatabase1', 'testDatabase2'],
             array: { testArray: 'testArrayA' }
         })
@@ -27,7 +27,7 @@ async function testArrays() {
 
 
         let deleteObject = await Coindex.createeddb.process({
-            method: 'array.delete',
+            execute: 'array.delete',
             database: ['testDatabase', 'testDatabase1', 'testDatabase2'],
             array: ['testArrayA', 'testArray1', 'testArray2']
         })

@@ -126,9 +126,9 @@ async function send(data) {
     try {
         let newData = [];
 
-        let type = data.method.split(".")[0];
+        let type = data.execute.split(".")[0];
         if (type === "database") {
-            if (data.method === "database.get") {
+            if (data.execute === "database.get") {
                 return await processDatabase(data);
             } else await processDatabase(data, newData, type);
         } else {
@@ -177,7 +177,7 @@ const processDatabase = (data, newData, type) => {
             if (!data) data = {};
             if (!data[type]) data[type] = [];
 
-            if (data.method == "database.read") {
+            if (data.execute == "database.read") {
                 indexedDB.databases().then((databases) => {
                     for (let database of databases) {
                         if (data.filter && data.filter.query) {
@@ -201,7 +201,7 @@ const processDatabase = (data, newData, type) => {
                 });
             } else {
                 let databases;
-                if (data.method == "database.update")
+                if (data.execute == "database.update")
                     databases = Object.keys(data.database);
                 else databases = data.database;
 
@@ -210,7 +210,7 @@ const processDatabase = (data, newData, type) => {
                 for (let i = 0; i < databases.length; i++) {
                     let openRequest,
                         database = databases[i];
-                    switch (data.method) {
+                    switch (data.execute) {
                         case "database.get":
                         case "database.create":
                         case "database.update":
@@ -228,7 +228,7 @@ const processDatabase = (data, newData, type) => {
                     openRequest.onsuccess = function () {
                         let db = openRequest.result;
 
-                        if (data.method == "database.update") {
+                        if (data.execute == "database.update") {
                             let objectStoreNames = Array.from(
                                 db.objectStoreNames
                             );
@@ -323,7 +323,7 @@ const processDatabase = (data, newData, type) => {
 
                             request.onsuccess = function (event) {
                                 if (databases.length - 1 === i) {
-                                    if (data.method == "database.get")
+                                    if (data.execute == "database.get")
                                         resolve(event.target.result);
                                     else resolve(data);
                                 }
@@ -337,13 +337,13 @@ const processDatabase = (data, newData, type) => {
                                     array
                                 );
                                 if (databases.length - 1 === i) {
-                                    if (data.method == "database.get")
+                                    if (data.execute == "database.get")
                                         resolve(event.target.result);
                                     else resolve(data);
                                 }
                             };
                         } else if (databases.length - 1 === i) {
-                            if (data.method == "database.get") resolve(db);
+                            if (data.execute == "database.get") resolve(db);
                             else resolve(data);
                         }
                     };
@@ -362,10 +362,10 @@ const processDatabase = (data, newData, type) => {
 };
 
 async function processArray(data, newData, database, type) {
-    let db = await processDatabase({ method: "database.get", database });
+    let db = await processDatabase({ execute: "database.get", database });
 
     let objectStoreNames = Array.from(db.objectStoreNames);
-    if (data.method == "array.read") {
+    if (data.execute == "array.read") {
         if (!data[type]) data[type] = [];
 
         if (!Array.isArray(data[type])) {
@@ -395,7 +395,7 @@ async function processArray(data, newData, database, type) {
         db.close();
 
         let request = await processDatabase({
-            method: "database.get",
+            execute: "database.get",
             database,
             upgrade: true
         });
@@ -403,7 +403,7 @@ async function processArray(data, newData, database, type) {
             request.onupgradeneeded = function (event) {
                 let db = event.target.result;
                 let arrays;
-                if (data.method == "array.update")
+                if (data.execute == "array.update")
                     arrays = Object.keys(data[type]);
                 else arrays = data[type];
                 if (!Array.isArray(arrays)) arrays = [arrays];
@@ -413,20 +413,20 @@ async function processArray(data, newData, database, type) {
                         array = arrays[i];
 
                     let arrayExist = db.objectStoreNames.contains(array);
-                    if (arrayExist && data.method == "array.create") {
+                    if (arrayExist && data.execute == "array.create") {
                         error = "array already exists";
-                    } else if (data.method == "array.delete") {
+                    } else if (data.execute == "array.delete") {
                         if (objectStoreNames.includes(array)) {
                             db.deleteObjectStore(array);
                         } else {
                             error = "the array does not exist";
                         }
                     } else {
-                        if (!arrayExist && data.method == "array.update")
+                        if (!arrayExist && data.execute == "array.update")
                             array = data[type][arrays[i]];
 
                         if (arrayExist) {
-                            if (data.method == "array.update") {
+                            if (data.execute == "array.update") {
                                 let transaction = event.target.transaction;
                                 let objectStore =
                                     transaction.objectStore(array);
@@ -442,7 +442,7 @@ async function processArray(data, newData, database, type) {
                                     error =
                                         "An array with the new name already exist";
                             }
-                        } else if (data.method == "array.update")
+                        } else if (data.execute == "array.update")
                             error = "array does not exists";
                     }
 
@@ -470,7 +470,7 @@ async function processArray(data, newData, database, type) {
 }
 
 async function processIndex(data, newData, database, array, type) {
-    let db = await processDatabase({ method: "database.get", database });
+    let db = await processDatabase({ execute: "database.get", database });
     let arrayExist = db.objectStoreNames.contains(array);
     if (arrayExist) {
         // ToDO: switch here to types
@@ -478,7 +478,7 @@ async function processIndex(data, newData, database, array, type) {
         let objectStore = transaction.objectStore(array);
         let indexNames = Array.from(objectStore.indexNames);
 
-        if (data.method == "index.read") {
+        if (data.execute == "index.read") {
             for (let i = 0; i < indexNames.length; i++) {
                 let name = indexNames[i];
                 if (data.filter && data.filter.query)
@@ -495,7 +495,7 @@ async function processIndex(data, newData, database, array, type) {
         } else {
             db.close();
             let indexes;
-            if (data.method == "index.update")
+            if (data.execute == "index.update")
                 indexes = Object.keys(data[type]);
             else indexes = data[type];
 
@@ -505,7 +505,7 @@ async function processIndex(data, newData, database, array, type) {
                 let error,
                     index = indexes[i];
                 db = await processDatabase({
-                    method: "database.get",
+                    execute: "database.get",
                     database,
                     upgrade: true
                 });
@@ -513,17 +513,17 @@ async function processIndex(data, newData, database, array, type) {
                 let objectStore = transaction.objectStore(array);
                 let indexExist = indexNames.includes(index);
 
-                if (data.method == "index.create") {
+                if (data.execute == "index.create") {
                     if (!indexExist)
                         objectStore.createIndex(index, index, {
                             unique: false
                         });
                     else error = "index already exist";
                 } else if (indexExist) {
-                    if (data.method == "index.delete")
+                    if (data.execute == "index.delete")
                         objectStore.deleteIndex(index);
                     else if (
-                        data.method == "index.update" &&
+                        data.execute == "index.update" &&
                         !indexNames.includes(data[type][indexes[i]])
                     ) {
                         if (!indexNames.includes(data[type][indexes[i]])) {
@@ -549,7 +549,7 @@ async function processIndex(data, newData, database, array, type) {
 }
 
 async function processObject(data, newData, database, array, type) {
-    let db = await processDatabase({ method: "database.get", database });
+    let db = await processDatabase({ execute: "database.get", database });
 
     try {
         if (!data[type]) data[type] = [];
@@ -571,11 +571,11 @@ async function processObject(data, newData, database, array, type) {
         if (!arrayExist) {
             db.close();
             if (
-                data.method == "object.create" ||
-                data.method == "object.update"
+                data.execute == "object.create" ||
+                data.execute == "object.update"
             ) {
                 db = await processDatabase({
-                    method: "database.get",
+                    execute: "database.get",
                     database,
                     array
                 });
@@ -604,7 +604,7 @@ async function processObject(data, newData, database, array, type) {
         }
 
         let transactionType = "readwrite";
-        if (data.method == "object.read") transactionType = "readonly";
+        if (data.execute == "object.read") transactionType = "readonly";
 
         let transaction = db.transaction([array], transactionType);
         let objectStore = transaction.objectStore(array);
@@ -623,7 +623,7 @@ async function processObject(data, newData, database, array, type) {
             delete data[type][i].$database;
             delete data[type][i].$array;
 
-            if (data.method == "object.create") {
+            if (data.execute == "object.create") {
                 if (data.organizationId)
                     data[type][i]["organizationId"] = data.organizationId;
 
@@ -646,7 +646,7 @@ async function processObject(data, newData, database, array, type) {
             } else {
                 if (data[type][i].filter) isFilter = true;
 
-                if (data.method == "object.update") {
+                if (data.execute == "object.update") {
                     if (data.organizationId)
                         data[type][i]["organizationId"] = data.organizationId;
 
@@ -724,7 +724,7 @@ async function processObject(data, newData, database, array, type) {
                         if (!indexNames.includes(indexName)) {
                             db.close();
                             db = await processDatabase({
-                                method: "database.get",
+                                execute: "database.get",
                                 database,
                                 array,
                                 indexName,
@@ -773,8 +773,8 @@ async function processObject(data, newData, database, array, type) {
                             limit = data[type][i].filter.limit;
                     }
                 } else if (
-                    data.method == "object.delete" ||
-                    (data.method == "object.update" &&
+                    data.execute == "object.delete" ||
+                    (data.execute == "object.update" &&
                         !range &&
                         !upsert &&
                         !isFilter)
@@ -837,8 +837,8 @@ function openCursor(
             let cursor = request.result;
 
             if (
-                data.method === "object.create" ||
-                (data.method === "object.update" &&
+                data.execute === "object.create" ||
+                (data.execute === "object.update" &&
                     ((!range && !isFilter && upsert) ||
                         (!cursor && upsert && !hasUpdated)))
             ) {
@@ -851,7 +851,7 @@ function openCursor(
                             data[type][i],
                             cursor.value
                         );
-                    else if (data.method === "object.update" && !upsert)
+                    else if (data.execute === "object.update" && !upsert)
                         isMatch = false;
                 }
 
@@ -865,9 +865,9 @@ function openCursor(
                     }
 
                     let result;
-                    if (data.method == "object.create") {
+                    if (data.execute == "object.create") {
                         data[type][i] = await add(objectStore, data[type][i]);
-                    } else if (data.method == "object.update") {
+                    } else if (data.execute == "object.update") {
                         let update = createUpdate(
                             cursor && cursor.value ? cursor.value : {},
                             data[type][i],
@@ -901,7 +901,7 @@ function openCursor(
                     if (isMatch !== false) {
                         let result = cursor.value;
 
-                        if (data.method == "object.update") {
+                        if (data.execute == "object.update") {
                             let update = createUpdate(
                                 cursor.value,
                                 data[type][i],
@@ -917,7 +917,7 @@ function openCursor(
                             // TODO: if update.$<operator>.someKey[] requires the index of inerted item added to the field name. update.$<operator>.someKey[<index>]
                             // TODO: if $addToSet get field name and item if it does not exist.
                             // TODO: if $pull get field name and find if item exist and delete.
-                        } else if (data.method == "object.delete") {
+                        } else if (data.execute == "object.delete") {
                             result = cursor.value;
                             cursor.delete();
                         }

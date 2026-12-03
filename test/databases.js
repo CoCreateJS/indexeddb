@@ -4,26 +4,26 @@ async function testDatabases() {
         return;
     } else {
         let createDatabase = await Coindex.createeddb.process({
-            method: 'database.create',
+            execute: 'database.create',
             database: 'testDB',
         })
         console.log('createDatabase', createDatabase)
 
         let readDatabase = await Coindex.createeddb.process({
-            method: 'database.read',
+            execute: 'database.read',
             database: 'testDB',
         })
         console.log('readDatabase', readDatabase)
 
         let updateDatabase = await Coindex.createeddb.process({
-            method: 'database.update',
+            execute: 'database.update',
             database: { testDB: 'testDatabase1' }
         })
         console.log('updateDatabase', updateDatabase)
 
 
         let deleteDatabase = await Coindex.createeddb.process({
-            method: 'database.delete',
+            execute: 'database.delete',
             database: ['testDB', 'testDB1', 'testDB2'],
         })
         console.log('deleteDatabase', deleteDatabase)
