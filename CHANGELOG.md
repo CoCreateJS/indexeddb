@@ -1,3 +1,18 @@
+# [3.0.0](https://github.com/CoCreateJS/indexeddb/compare/v2.0.2...v3.0.0) (2026-12-04)
+
+
+* feat!: use camelCase identity fields ([29303b5](https://github.com/CoCreateJS/indexeddb/commit/29303b5704e69b568efbce5385f2b92acf58cf3a))
+
+
+### Bug Fixes
+
+* standardize execute database payloads ([4867b51](https://github.com/CoCreateJS/indexeddb/commit/4867b5141563b48e917f606604ceca0570c46401))
+
+
+### BREAKING CHANGES
+
+* Replace organization_id and user_id contracts with organizationId and userId.
+
 ## [2.0.2](https://github.com/CoCreateJS/indexeddb/compare/v2.0.1...v2.0.2) (2026-11-07)
 
 
