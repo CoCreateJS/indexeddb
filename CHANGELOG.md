@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/CoCreateJS/indexeddb/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* update dependencies and release automation ([601d4d4](https://github.com/CoCreateJS/indexeddb/commit/601d4d4c96f1d4de645b27434c76fdbd91773c82))
+
 # [3.0.0](https://github.com/CoCreateJS/indexeddb/compare/v2.0.2...v3.0.0) (2026-12-04)
 
 
