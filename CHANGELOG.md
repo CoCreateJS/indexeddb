@@ -1,3 +1,10 @@
+## [3.0.2](https://github.com/CoCreateJS/indexeddb/compare/v3.0.1...v3.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* update CoCreate dependency ranges ([a9944cf](https://github.com/CoCreateJS/indexeddb/commit/a9944cf6b21f4950a6358b52159173aa1a98d048))
+
 ## [3.0.1](https://github.com/CoCreateJS/indexeddb/compare/v3.0.0...v3.0.1) (2026-12-10)
 
 
