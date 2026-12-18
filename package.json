@@ -40,7 +40,7 @@
     "@cocreate/webpack": "^3.0.2"
   },
   "dependencies": {
-    "@cocreate/utils": "^3.1.1"
+    "@cocreate/utils": "^3.2.0"
   },
   "allowScripts": {
     "@cocreate/utils@1.42.2": true,
